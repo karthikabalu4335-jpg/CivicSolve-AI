@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:5000";
+const API_BASE = "https://civicsolve-ai-8505.onrender.com";
 const officer = JSON.parse(
     localStorage.getItem("civicSolveOfficer") || "null"
 );

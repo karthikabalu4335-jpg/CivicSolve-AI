@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:5000/api/problems";
+const API_URL = "https://civicsolve-ai-8505.onrender.com/api/problems";
 
 const loadingMessage = document.getElementById("loadingMessage");
 const communityProblemList = document.getElementById("communityProblemList");
@@ -25,7 +25,7 @@ function getImageHTML(imageURL) {
     // Use backend host for uploaded images
     const imagePath = imageURL.startsWith("http")
         ? imageURL
-        : `http://127.0.0.1:5000${imageURL.startsWith("/") ? "" : "/"}${imageURL}`;
+        : `https://civicsolve-ai-8505.onrender.com${imageURL.startsWith("/") ? "" : "/"}${imageURL}`;
 
     return `
         <div class="problem-image-container">

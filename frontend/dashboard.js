@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:5000/api/problems";
+const API_URL = "https://civicsolve-ai-8505.onrender.com/api/problems";
 
 // Citizen details
 const studentDetails = document.getElementById("studentDetails");

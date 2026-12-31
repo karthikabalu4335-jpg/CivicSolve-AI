@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:5000/api/problems";
+const API_URL = "https://civicsolve-ai-8505.onrender.com/api/problems";
 
 const student = JSON.parse(
     localStorage.getItem("civicSolveStudent") || "null"
@@ -67,7 +67,7 @@ async function loadProblems() {
 
             if (problem.image_url) {
                 const img = document.createElement("img");
-                img.src = `http://127.0.0.1:5000${problem.image_url}`;
+                img.src = `https://civicsolve-ai-8505.onrender.com${problem.image_url}`;
                 img.alt = "Problem Image";
                 img.style.width = "100%";
                 img.style.maxWidth = "300px";
