@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicSolve AI - Officer Portal</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+.home-page {
+    font-family: 'Poppins', sans-serif;
+    background: #f3f9fa;
+}
+
+/* BRAND LOGO */
+.home-page .brand-icon {
+    background: linear-gradient(135deg, #00a98f, #65d6a5);
+    color: white;
+    border-radius: 17px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    box-shadow: 0 0 15px #42d69b88, 0 0 28px #42d69b44;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: .3s;
+}
+
+.home-page .brand-icon svg {
+    width: 38px;
+    height: 38px;
+}
+
+.home-page .brand h2 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+}
+
+/* GLITTER SIDEBAR */
+.home-page .sidebar {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-image:
+        radial-gradient(circle at 12% 15%, rgba(160,255,225,.8) 1px, transparent 2px),
+        radial-gradient(circle at 80% 25%, rgba(255,255,255,.8) 1px, transparent 2px),
+        radial-gradient(circle at 35% 48%, rgba(160,255,225,.7) 1px, transparent 2px),
+        radial-gradient(circle at 88% 70%, rgba(255,255,255,.7) 1px, transparent 2px),
+        radial-gradient(circle at 55% 90%, rgba(160,255,225,.7) 1px, transparent 2px),
+        linear-gradient(160deg, #101d36, #123d50);
+}
+
+.home-page .sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 20% 35%, #a8ffe5 0 1px, transparent 3px),
+        radial-gradient(circle at 75% 55%, #ffffff 0 1px, transparent 3px),
+        radial-gradient(circle at 50% 80%, #a8ffe5 0 1px, transparent 3px);
+    background-size: 90px 110px;
+    animation: sparkleMove 5s ease-in-out infinite alternate;
+}
+
+.home-page .sidebar > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes sparkleMove {
+    from { opacity: .2; background-position: 0 0; }
+    to { opacity: .9; background-position: 20px 25px; }
+}
+
+/* SIDEBAR MESSAGE */
+.home-page .sidebar-message {
+    background: linear-gradient(160deg, #063d52, #087e79);
+    border: 1px solid #42d5b1;
+    border-radius: 20px;
+    padding: 17px 12px;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: 0 0 18px rgba(66,213,177,.18);
+}
+
+.home-page .sidebar-message h3 {
+    color: #b5ffe1;
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    margin: 10px 0;
+}
+
+.home-page .sidebar-message p {
+    color: white;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* WELCOME BANNER */
+.home-page .welcome-banner {
+    background: linear-gradient(115deg, #e5f8ff, #c7edff, #d8fff0);
+    border: 1px solid #b4e8e8;
+    border-radius: 22px;
+    padding: 38px;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    overflow: hidden;
+}
+
+.home-page .welcome-label {
+    color: #078b83;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.home-page .welcome-banner h1 {
+    font-family: 'Outfit', sans-serif;
+    color: #102d50;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 14px 0;
+}
+
+.home-page .welcome-banner p {
+    color: #34536a;
+    line-height: 1.8;
+}
+
+/* OFFICER ILLUSTRATION */
+.home-page .welcome-icon {
+    width: 190px;
+    min-width: 160px;
+    height: 170px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #ffffffb5, #b5f1df);
+    border-radius: 28px;
+    box-shadow: 0 0 22px rgba(22,168,121,.25);
+    animation: heroFloat 4s ease-in-out infinite;
+}
+
+.home-page .welcome-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes heroFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+/* OFFICER LOGIN CARD */
+.home-page .login-panel {
+    background: white;
+    border: 1px solid #d9e9ed;
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 650px;
+    margin: 30px auto;
+    box-shadow: 0 7px 22px #17445b12;
+    transition: .25s;
+}
+
+.home-page .login-panel:hover {
+    border-color: #8edec7;
+    box-shadow: 0 0 18px rgba(22,168,121,.15);
+}
+
+.home-page .login-panel h2 {
+    font-family: 'Outfit', sans-serif;
+    color: #12395a;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.home-page .login-panel > p:not(.welcome-label) {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.home-page .ai-icon {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #00a98f, #65d6a5);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    font-size: 26px;
+    box-shadow: 0 0 14px #42d69b55;
+}
+
+.home-page label {
+    display: block;
+    color: #12395a;
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 7px;
+}
+
+.home-page input {
+    width: 100%;
+    border: 1px solid #d5e7e7;
+    border-radius: 11px;
+    background: #faffff;
+    color: #18243a;
+    padding: 14px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.home-page input:focus {
+    outline: none;
+    border-color: #28b995;
+    box-shadow: 0 0 0 3px rgba(40,185,149,.12);
+}
+
+.home-page button {
+    background: linear-gradient(135deg, #079b87, #25b994);
+    border: none;
+    color: white;
+    border-radius: 11px;
+    width: 100%;
+    padding: 15px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    margin-top: 22px;
+    cursor: pointer;
+}
+
+.home-page button:hover {
+    background: linear-gradient(135deg, #087e79, #159b88);
+}
+
+.home-page #officerMessage {
+    color: #087e65;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.home-page footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .home-page .welcome-banner {
+        flex-direction: column;
+        padding: 25px;
+        align-items: flex-start;
+    }
+
+    .home-page .welcome-icon {
+        width: 100%;
+        height: 140px;
+    }
+
+    .home-page .main-content {
+        padding: 18px;
+    }
+
+    .home-page .login-panel {
+        padding: 23px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .home-page .sidebar::before,
+    .home-page .welcome-icon {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body class="home-page">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 38 C18 33 8 26 8 17 C8 9 19 6 24 15 C29 6 40 9 40 17 C40 26 30 33 24 38Z" fill="white" opacity=".95"/>
+                    <path d="M15 25 L20 21 L24 24 L28 21 L33 25" stroke="#079C83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18 29 L24 33 L30 29" stroke="#079C83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div>
+                <h2>CivicSolve AI</h2>
+                <small>Community Platform</small>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="side-nav">
+            <a href="index.html" class="side-link">
+                <span>⌂</span> Home
+            </a>
+            <a href="login.html" class="side-link">
+                <span>♙</span> Citizen
+            </a>
+            <a href="officer.html" class="side-link active">
+                <span>▣</span> Officer
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-message">
+
+                <svg viewBox="0 0 240 145" width="100%" role="img" aria-label="Community service illustration">
+                    <circle cx="120" cy="72" r="65" fill="#ffffff" opacity="0.10"/>
+
+                    <path d="M22 110 L22 65 M10 78 L22 48 L34 78"
+                          stroke="#b5ffe1" stroke-width="5"
+                          fill="#20b995" stroke-linejoin="round"/>
+
+                    <path d="M218 110 L218 65 M206 78 L218 48 L230 78"
+                          stroke="#b5ffe1" stroke-width="5"
+                          fill="#20b995" stroke-linejoin="round"/>
+
+                    <circle cx="82" cy="52" r="14" fill="#f6c49e"/>
+                    <path d="M64 48 Q82 22 100 48" fill="#263e58"/>
+                    <path d="M56 112 Q58 72 82 72 Q106 72 108 112" fill="#35b9d5"/>
+
+                    <circle cx="120" cy="42" r="15" fill="#e9b58e"/>
+                    <path d="M104 39 Q120 13 136 39" fill="#253a55"/>
+                    <path d="M91 112 Q93 62 120 62 Q147 62 149 112" fill="#28b88a"/>
+
+                    <circle cx="158" cy="52" r="14" fill="#e8b28c"/>
+                    <path d="M143 47 Q158 24 173 47" fill="#292b42"/>
+                    <path d="M132 112 Q134 72 158 72 Q182 72 184 112" fill="#f1a64a"/>
+
+                    <path d="M77 95 Q120 120 163 95"
+                          stroke="#ffffff" stroke-width="5"
+                          fill="none" stroke-linecap="round"/>
+
+                    <path d="M112 15 C100 2 84 17 112 38 C140 17 124 2 112 15"
+                          fill="#b5ffe1"/>
+                </svg>
+
+                <h3>Serve with Purpose!</h3>
+                <p>Every resolved problem creates a positive change.</p>
+
+            </div>
+
+            <p class="sidebar-copy">© 2026 CivicSolve AI</p>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <section class="welcome-banner">
+
+            <div>
+                <p class="welcome-label">OFFICER PORTAL</p>
+
+                <h1>Welcome, Officer!</h1>
+
+                <p>
+                    Review community concerns and help turn
+                    reported problems into real solutions.
+                </p>
+            </div>
+
+            <!-- PROFESSIONAL OFFICER ILLUSTRATION -->
+            <div class="welcome-icon">
+
+                <svg viewBox="0 0 240 190"
+                     xmlns="http://www.w3.org/2000/svg"
+                     role="img"
+                     aria-label="Professional community officer illustration">
+
+                    <defs>
+                        <linearGradient id="officerBg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#e1fff3"/>
+                            <stop offset="100%" stop-color="#b8e9e5"/>
+                        </linearGradient>
+
+                        <linearGradient id="officerUniform" x1="0" y1="0" x2="1" y2="1">
+                            <stop stop-color="#168c83"/>
+                            <stop offset="100%" stop-color="#075b68"/>
+                        </linearGradient>
+                    </defs>
+
+                    <circle cx="120" cy="95" r="83" fill="url(#officerBg)"/>
+                    <circle cx="120" cy="95" r="70" fill="#ffffff" opacity=".4"/>
+
+                    <!-- Decorative stars -->
+                    <path d="M38 42 V54 M32 48 H44"
+                          stroke="#079b87" stroke-width="3"
+                          stroke-linecap="round"/>
+
+                    <path d="M200 40 V52 M194 46 H206"
+                          stroke="#079b87" stroke-width="3"
+                          stroke-linecap="round"/>
+
+                    <!-- Officer hair -->
+                    <path d="M85 83 Q85 35 120 35 Q155 35 155 83Z"
+                          fill="#263e58"/>
+
+                    <!-- Officer face -->
+                    <circle cx="120" cy="79" r="30" fill="#eab58e"/>
+
+                    <path d="M90 72 Q90 38 120 43 Q150 38 150 72 Q128 58 90 72"
+                          fill="#263e58"/>
+
+                    <!-- Eyes -->
+                    <circle cx="109" cy="81" r="2.5" fill="#263e58"/>
+                    <circle cx="131" cy="81" r="2.5" fill="#263e58"/>
+
+                    <!-- Smile -->
+                    <path d="M111 94 Q120 102 129 94"
+                          stroke="#a85d4b" stroke-width="2.5"
+                          fill="none" stroke-linecap="round"/>
+
+                    <!-- Uniform -->
+                    <path d="M69 176 Q72 117 120 117 Q168 117 171 176Z"
+                          fill="url(#officerUniform)"/>
+
+                    <!-- Shirt collar -->
+                    <path d="M101 119 L120 143 L139 119"
+                          fill="#ffffff"/>
+
+                    <!-- Tie -->
+                    <path d="M116 137 L124 137 L129 163 L120 171 L111 163Z"
+                          fill="#f1b64b"/>
+
+                    <!-- Badge -->
+                    <path d="M145 132 L157 136 L155 151 L145 158 L135 151 L133 136Z"
+                          fill="#e8c86a" stroke="#fff2b0" stroke-width="2"/>
+
+                    <path d="M145 139 L145 151 M139 145 H151"
+                          stroke="#ffffff" stroke-width="2.5"
+                          stroke-linecap="round"/>
+
+                    <!-- Clipboard -->
+                    <rect x="17" y="108" width="42" height="53"
+                          rx="7" fill="#ffffff" stroke="#159b88" stroke-width="3"/>
+
+                    <rect x="27" y="103" width="22" height="9"
+                          rx="4" fill="#159b88"/>
+
+                    <path d="M27 126 L33 132 L44 120"
+                          stroke="#159b88" stroke-width="3"
+                          fill="none" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                    <path d="M27 143 H48"
+                          stroke="#b6dcd3" stroke-width="4"
+                          stroke-linecap="round"/>
+
+                    <!-- Check mark -->
+                    <circle cx="190" cy="139" r="19" fill="#20b995"/>
+                    <path d="M180 139 L187 146 L201 131"
+                          stroke="#ffffff" stroke-width="4"
+                          fill="none" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                </svg>
+
+            </div>
+
+        </section>
+
+        <section class="form-section login-panel">
+
+            <div class="ai-icon">▣</div>
+
+            <p class="welcome-label">OFFICIAL ACCESS</p>
+
+            <h2>Officer Login</h2>
+
+            <p>Login to access the community management dashboard.</p>
+
+            <form id="officerLoginForm">
+
+                <label for="officerEmail">Officer Email</label>
+
+                <input
+                    type="email"
+                    id="officerEmail"
+                    placeholder="Enter your officer email"
+                    required
+                >
+
+                <label for="officerPassword">Password</label>
+
+                <input
+                    type="password"
+                    id="officerPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Login to Dashboard</button>
+
+            </form>
+
+            <p id="officerMessage"></p>
+
+        </section>
+
+        <footer>
+            <p>© 2026 CivicSolve AI | Building a Better Community</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="officer.js"></script>
+
+</body>
+</html>

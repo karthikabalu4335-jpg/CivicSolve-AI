@@ -1,0 +1,374 @@
+/* ===================================
+   CIVICSOLVE AI - REPORT PAGE THEME
+   Scoped styles: Report page only
+=================================== */
+
+body.report-page {
+    background: #f0faf7;
+    color: #172d40;
+    overflow-x: hidden;
+}
+
+.report-page .main-content {
+    padding: 38px;
+}
+
+/* SIDEBAR */
+
+.report-page .sidebar {
+    background: linear-gradient(160deg, #101d36, #123d50);
+    position: relative;
+    overflow: hidden;
+}
+
+.report-page .brand-icon {
+    background: linear-gradient(135deg, #00a98f, #65d6a5);
+    box-shadow: 0 5px 18px rgba(0, 220, 170, 0.25);
+}
+
+.report-page .side-link {
+    border: 1px solid transparent;
+    transition: 0.3s ease;
+}
+
+.report-page .side-link:hover,
+.report-page .side-link.active {
+    background: linear-gradient(
+        100deg,
+        rgba(0, 169, 143, 0.30),
+        rgba(101, 214, 165, 0.12)
+    );
+    border-color: rgba(101, 214, 165, 0.35);
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+.report-page .sidebar-message {
+    background: rgba(0, 169, 143, 0.12);
+    border-color: rgba(101, 214, 165, 0.25);
+}
+
+/* ANIMATED WELCOME BANNER */
+
+.report-page .welcome-banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(
+        115deg,
+        #e5f8ff,
+        #c7edff,
+        #d8fff0
+    );
+    color: #12364b;
+    border: 1px solid rgba(0, 169, 143, 0.15);
+    border-radius: 24px;
+    padding: 48px;
+    min-height: 240px;
+    box-shadow: 0 12px 35px rgba(20, 90, 100, 0.09);
+    animation: reportBannerIn 0.8s ease both;
+}
+
+.report-page .welcome-banner::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    right: 80px;
+    top: -130px;
+    z-index: -1;
+    animation: reportFloat 6s ease-in-out infinite;
+}
+
+.report-page .welcome-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,0.95) 1.5px, transparent 2px),
+        radial-gradient(circle, rgba(0,169,143,0.25) 1px, transparent 2px);
+    background-size: 48px 48px, 73px 73px;
+    animation: reportGlitter 12s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.report-page .welcome-content {
+    position: relative;
+    z-index: 2;
+}
+
+.report-page .welcome-label {
+    color: #008f7a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.report-page .welcome-banner h1 {
+    color: #12364b;
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.report-page .welcome-banner p {
+    color: #456577;
+}
+
+.report-page .welcome-icon {
+    position: relative;
+    z-index: 2;
+    font-size: 85px;
+    animation: reportIconFloat 3s ease-in-out infinite;
+}
+
+.report-page .banner-tag {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 8px 15px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(0,169,143,0.2);
+    border-radius: 30px;
+    color: #087d70;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.report-page .banner-sparkle {
+    position: absolute;
+    color: #ffffff;
+    text-shadow: 0 0 12px #00a98f;
+    pointer-events: none;
+    animation: reportTwinkle 2.5s ease-in-out infinite;
+}
+
+.report-page .sparkle-one {
+    top: 25px;
+    right: 32%;
+    font-size: 24px;
+}
+
+.report-page .sparkle-two {
+    top: 65%;
+    right: 12%;
+    font-size: 30px;
+    animation-delay: 0.8s;
+}
+
+.report-page .sparkle-three {
+    bottom: 22px;
+    right: 43%;
+    font-size: 18px;
+    animation-delay: 1.4s;
+}
+
+/* REPORT FORM CARD */
+
+.report-page .report-form-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff, #f4fffb);
+    border: 1px solid #d7eee7;
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(16, 65, 70, 0.06);
+    animation: reportCardIn 0.9s ease both;
+}
+
+.report-page .report-section-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #00a98f, #65d6a5);
+    color: white;
+    font-size: 23px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 16px rgba(0, 169, 143, 0.22);
+}
+
+.report-page .report-form-section h2,
+.report-page .recent-problems-section h2 {
+    color: #123d50;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.report-page .report-form-section > p:not(.welcome-label),
+.report-page .recent-problems-section > p:not(.welcome-label) {
+    color: #536b76;
+}
+
+/* FORM FIELDS */
+
+.report-page label {
+    color: #087d70;
+    font-weight: 700;
+}
+
+.report-page input,
+.report-page textarea {
+    background: #f8fdfb;
+    border: 1px solid #d5e9e2;
+    border-radius: 11px;
+    transition: 0.25s ease;
+}
+
+.report-page input:focus,
+.report-page textarea:focus {
+    background: #ffffff;
+    border-color: #00a98f;
+    box-shadow: 0 0 0 4px rgba(0, 169, 143, 0.10);
+    transform: translateY(-1px);
+}
+
+/* SUBMIT BUTTON */
+
+.report-page #submitButton {
+    background: linear-gradient(110deg, #008f7a, #00b894, #65d6a5);
+    background-size: 200% 200%;
+    border-radius: 11px;
+    padding: 16px 28px;
+    box-shadow: 0 7px 18px rgba(0, 169, 143, 0.20);
+    transition: 0.3s ease;
+}
+
+.report-page #submitButton:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 23px rgba(0, 169, 143, 0.28);
+}
+
+/* RECENT PROBLEMS */
+
+.report-page .recent-problems-section {
+    margin-top: 28px;
+    border-radius: 22px;
+    border: 1px solid #d7eee7;
+    box-shadow: 0 10px 30px rgba(16, 65, 70, 0.05);
+    animation: reportCardIn 1.1s ease both;
+}
+
+/* EXISTING PROBLEM CARDS */
+
+.report-page .problem-card {
+    border-color: #d9eee7;
+    background: #f6fcf9;
+    border-radius: 13px;
+}
+
+.report-page .problem-card h3,
+.report-page .problem-card h4 {
+    color: #087d70;
+}
+
+/* ANIMATIONS */
+
+@keyframes reportBannerIn {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes reportCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes reportGlitter {
+    from {
+        background-position: 0 0, 20px 20px;
+    }
+    to {
+        background-position: 96px 96px, -53px 73px;
+    }
+}
+
+@keyframes reportTwinkle {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.8) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.25) rotate(25deg);
+    }
+}
+
+@keyframes reportIconFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes reportFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(18px);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .report-page .main-content {
+        padding: 18px;
+    }
+
+    .report-page .welcome-banner {
+        padding: 25px;
+        min-height: 190px;
+    }
+
+    .report-page .welcome-banner h1 {
+        font-size: 27px;
+    }
+
+    .report-page .welcome-icon {
+        font-size: 42px;
+        padding: 5px;
+    }
+
+    .report-page .report-form-section,
+    .report-page .recent-problems-section {
+        padding: 21px;
+    }
+
+    .report-page .banner-tag {
+        font-size: 10px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .report-page .welcome-banner,
+    .report-page .welcome-icon,
+    .report-page .banner-sparkle,
+    .report-page .welcome-banner::before,
+    .report-page .welcome-banner::after,
+    .report-page .report-form-section,
+    .report-page .recent-problems-section {
+        animation: none;
+    }
+}

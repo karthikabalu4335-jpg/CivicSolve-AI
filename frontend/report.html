@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicSolve AI - Report Problem</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="report-style.css">
+</head>
+
+<body class="report-page">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>CivicSolve AI</h2>
+                <small>Community Platform</small>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="side-nav">
+            <a href="index.html" class="side-link">⌂ Home</a>
+            <a href="community.html" class="side-link active">♙ Citizen</a>
+            <a href="officer.html" class="side-link">▣ Officer</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-message">
+                <h3>Make a Difference!</h3>
+                <p>Your voice can help improve your community.</p>
+            </div>
+            <p class="sidebar-copy">© 2026 CivicSolve AI</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <section class="welcome-banner">
+            <div class="welcome-content">
+                <p class="welcome-label">CITIZEN PORTAL</p>
+                <h1>Report a Problem</h1>
+                <p>Help us identify and solve community problems.</p>
+                <div class="banner-tag">Together, We Build Better Communities</div>
+            </div>
+
+            <div class="welcome-icon">📝</div>
+            <div class="banner-sparkle sparkle-one">✦</div>
+            <div class="banner-sparkle sparkle-two">✧</div>
+            <div class="banner-sparkle sparkle-three">✦</div>
+        </section>
+
+        <section class="form-section report-form-section">
+
+            <div class="report-section-icon">✦</div>
+
+            <p class="welcome-label">COMMUNITY SUPPORT</p>
+            <h2>Report a Community Problem</h2>
+            <p>Enter the details of the problem in your area.</p>
+
+            <form id="problemForm">
+
+                <label for="title">Problem Title</label>
+                <input type="text" id="title"
+                    placeholder="Enter problem title" required>
+
+                <label for="description">Problem Description</label>
+                <textarea id="description" rows="4"
+                    placeholder="Describe the problem..." required></textarea>
+
+                <label for="district">District</label>
+                <input type="text" id="district"
+                    placeholder="Enter district" required>
+
+                <label for="village">Village / City</label>
+                <input type="text" id="village"
+                    placeholder="Enter village or city" required>
+
+                <label for="location">Exact Location</label>
+                <input type="text" id="location"
+                    placeholder="Enter street or area" required>
+
+                <label for="image">Upload Problem Image (Optional)</label>
+                <input type="file" id="image"
+                    accept="image/png,image/jpeg,image/jpg,image/webp">
+
+                <button type="submit" id="submitButton">
+                    Submit Problem
+                </button>
+
+            </form>
+
+            <p id="message" role="status"></p>
+            <div id="similarProblems"></div>
+
+        </section>
+
+        <section class="form-section recent-problems-section">
+            <p class="welcome-label">COMMUNITY UPDATES</p>
+            <h2>Recently Reported Problems</h2>
+            <div id="problemList">
+                Loading community problems...
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 CivicSolve AI | Building a Better Community</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="report.js?v=1"></script>
+
+</body>
+</html>
